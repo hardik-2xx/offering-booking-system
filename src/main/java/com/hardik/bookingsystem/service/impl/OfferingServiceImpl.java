@@ -102,33 +102,6 @@ public class OfferingServiceImpl implements OfferingService {
             .endTimeUtc(savedSession.getEndTime())
             .build();
     }
-    
-    // @Override
-    // public List<TeacherOfferingResponse> getTeacherOfferings(Long teacherId) {
-    //     teacherRepository.findById(teacherId)
-    //         .orElseThrow(() -> new ResourceNotFoundException("Teacher not found"));
-            
-    //     List<Offering> offerings = offeringRepository.findAllByTeacherId(teacherId);
-    //     List<Long> offeringIds = offerings.stream().map(Offering::getId).toList();
-    //     List<Session> allSessions = sessionRepository.findAllByOfferingIdIn(offeringIds);
-        
-    //     return offerings.stream().map(offering -> {
-    //         List<SessionSummaryResponse> sessionSummaries = allSessions.stream()
-    //             .filter(session -> session.getOffering().getId().equals(offering.getId()))
-    //             .map(session -> SessionSummaryResponse.builder()
-    //                 .sessionId(session.getId())
-    //                 .startTime(session.getStartTime())
-    //                 .endTime(session.getEndTime())
-    //                 .build()).collect(Collectors.toList());
-
-    //         return TeacherOfferingResponse.builder()
-    //             .offeringId(offering.getId())
-    //             .offeringName(offering.getName())
-    //             .courseName(offering.getCourse().getName())
-    //             .sessions(sessionSummaries)
-    //             .build();
-    //     }).collect(Collectors.toList());
-    // }
 
     @Override
     public List<TeacherOfferingResponse> getTeacherOfferings(Long teacherId) {
